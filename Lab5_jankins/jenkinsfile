@@ -1,0 +1,38 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/elenacannacciuolo/SSS2026.git'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                dir('Lab4_someBankingApp - DockerCompose/backend') {
+                    sh 'docker build -t somebanking-backend .'
+                }
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                dir('Lab4_someBankingApp - DockerCompose/frontend') {
+                    sh 'docker build -t somebanking-frontend .'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build delle immagini Backend e Frontend completata!'
+        }
+        failure {
+            echo 'Errore durante la pipeline!'
+        }
+    }
+}
