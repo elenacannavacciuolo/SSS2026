@@ -5,7 +5,7 @@ pipeline {
         stage('Build Backend') {
             steps {
                 dir('Lab4_someBankingApp - DockerCompose/backend') {
-                    sh 'docker build -t somebanking-backend .'
+                    sh 'docker build -t backend-image .'
                 }
             }
         }
@@ -13,7 +13,7 @@ pipeline {
         stage('Build Frontend') {
             steps {
                 dir('Lab4_someBankingApp - DockerCompose/frontend') {
-                    sh 'docker build -t somebanking-frontend .'
+                    sh 'docker build -t frontend-image .'
                 }
             }
         }
