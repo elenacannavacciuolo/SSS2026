@@ -1,15 +1,7 @@
-
 pipeline {
     agent any
 
     stages {
-        stage('Clone Repository') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/elenacannacciuolo/SSS2026.git'
-            }
-        }
-
         stage('Build Backend') {
             steps {
                 dir('Lab4_someBankingApp - DockerCompose/backend') {
